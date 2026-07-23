@@ -1,20 +1,23 @@
+# import numpy since we are going to work with numpy array
+# import NDArray for type hint
+# input: an array
+# output: an array
+# Problem: Return the output value of a function for each given input
+
+# 1 class: Solution and 
+# 2 functions: sigmoid(z) and relu(z)
+
+
 import numpy as np
 from numpy.typing import NDArray
 
-
 class Solution:
-    # problem is that we are given an ARRAY OF NUMBERS
-    # we need to apply sigmoid and relu function to all of them
-    # and return the output in an array
-
-    def sigmoid(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
-        # z is a 1D NumPy array
-        # Formula: 1 / (1 + e^(-z))
-        return np.round(1 / (1 + np.exp(-z)), 5)
-        # return np.round(your_answer, 5)
-        
-
-    def relu(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
-        # z is a 1D NumPy array
-        # Formula: max(0, z) element-wise
+    def sigmoid(self, z:NDArray[np.float64]) -> NDArray[np.float64]:
+        # sigmoid function has e^-z
+        # potential numerical overflow
+        # therefore limit the input for the function
+        z_sanitiesd = np.clip(z, -500, 500)
+        return np.round( 1 / (1+np.exp(-z_sanitiesd)) , 5)
+    
+    def relu(self, z:NDArray[np.float64]) -> NDArray[np.float64]:
         return np.maximum(0, z)
