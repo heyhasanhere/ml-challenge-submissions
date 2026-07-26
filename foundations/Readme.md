@@ -45,3 +45,44 @@ np.expm1(x)   # e^x - 1, computed precisely
 | `log(1 + x)` | `np.log1p(x)` |
 
 Same precision issue applies to `np.log(1 + x)` when `x` is small — use `np.log1p(x)` instead.
+
+---
+---
+
+## Gradient Descent
+
+### What is Gradient Descent
+Gradient is **rate of change**.
+
+Gradient descent is **descending along the rate of change**.
+
+In order to know the direction and rate of change of a function, we do partial derivatives.
+
+    f(x) = x^2
+
+    f'(x) = 2x
+---
+
+    f(x) = 3 x^2 y + 5 y^3
+
+        f'(x) = (3 . 2x . y + 0), (3x^2 . 1 + 5 . 3 . y^2 )
+    =>  f'(x) = 6xy, 3x^2 + 15y^2
+
+---
+
+### Gradient Descent Code
+```
+# for function: f(x) = x^2
+
+def get_minimizer(self, init:int, iterations:int, learning_rate:float) -> float:
+    x = init
+    for i in range(itetations):
+        # f(x) = x^2
+        derivative = 2*x
+        # update the x
+        x = x - learning_rate * derivative
+    return round(x,5)
+```
+
+---
+---
